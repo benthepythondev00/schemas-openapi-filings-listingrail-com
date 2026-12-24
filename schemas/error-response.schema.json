@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/benthepythondev00/schemas-openapi-filings-listingrail-com/main/schemas/error-response.schema.json",
+  "title": "FilingWire error response",
+  "description": "JSON error envelope returned by FilingWire API endpoints on HTTP 400, 401 or 403.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["error"],
+  "properties": {
+    "error": {"type": "string", "minLength": 1, "description": "Human-readable error message."}
+  }
+}

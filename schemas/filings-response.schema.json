@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/benthepythondev00/schemas-openapi-filings-listingrail-com/main/schemas/filings-response.schema.json",
+  "title": "FilingWire REST API filings response",
+  "description": "JSON body returned by GET https://filings.listingrail.com/api/v1/filings for Agency plan API-key holders. Rows are ordered by filing date, newest first, and carry all 18 CSV fields plus source_id.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["count", "filings"],
+  "properties": {
+    "count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of rows in filings."
+    },
+    "filings": {
+      "type": "array",
+      "description": "Matching filing rows. Each row follows schemas/filing.schema.json and includes source_id.",
+      "items": {
+        "$ref": "filing.schema.json"
+      }
+    }
+  }
+}

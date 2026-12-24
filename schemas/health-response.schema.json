@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/benthepythondev00/schemas-openapi-filings-listingrail-com/main/schemas/health-response.schema.json",
+  "title": "FilingWire health response",
+  "description": "JSON body returned by GET https://filings.listingrail.com/health with live feed counts. No API key needed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ok",
+    "service",
+    "version",
+    "states_configured",
+    "states_with_data",
+    "total_filings",
+    "last_7d",
+    "latest_sync_at"
+  ],
+  "properties": {
+    "ok": {"type": "boolean", "description": "True when the service is healthy."},
+    "service": {"type": "string", "description": "Brand name, FilingWire."},
+    "version": {"type": "string", "description": "Running service version."},
+    "states_configured": {"type": "integer", "minimum": 0, "description": "Number of configured state registries."},
+    "states_with_data": {"type": "integer", "minimum": 0, "description": "Number of configured state registries with synced rows."},
+    "total_filings": {"type": "integer", "minimum": 0, "description": "Total synced filing rows."},
+    "last_7d": {"type": "integer", "minimum": 0, "description": "Rows with a filing date in the last 7 days."},
+    "latest_sync_at": {"type": ["string", "null"], "description": "UTC ISO-8601 timestamp of the latest successful sync."}
+  }
+}

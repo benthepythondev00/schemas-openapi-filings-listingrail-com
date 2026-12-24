@@ -1,0 +1,243 @@
+{
+  "info": {
+    "_postman_id": "6a7e8f90-1b2c-4d3e-8f4a-5b6c7d8e9f01",
+    "name": "FilingWire US New-Business Filings API",
+    "description": "Requests for the FilingWire daily US new-business filings, business licenses and NAICS-tagged sales-tax permit feed. GET /health and GET /api/sample.csv need no API key. GET /api/v1/filings needs an Agency plan key: set the collection variable apiKey to fw_live_... from the subscriber dashboard. baseUrl is https://filings.listingrail.com. Docs and free sample: https://filings.listingrail.com/docs and https://filings.listingrail.com/api/sample.csv?state=TX . Plans and checkout: https://filings.listingrail.com/pricing#checkout . Source repository: https://github.com/benthepythondev00/schemas-openapi-filings-listingrail-com .",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{apiKey}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://filings.listingrail.com",
+      "type": "string"
+    },
+    {
+      "key": "apiKey",
+      "value": "fw_live_your_agency_api_key",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Discovery",
+      "item": [
+        {
+          "name": "Service health check (GET /health)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Returns service status plus live counts of synced filings, configured and active state registries, filings from the last 7 days and the latest sync timestamp. No API key required.\n\nNo API key needed for this request.\n\nDocs: https://filings.listingrail.com/docs . Free sample: https://filings.listingrail.com/api/sample.csv?state=TX . Source repository: https://github.com/benthepythondev00/schemas-openapi-filings-listingrail-com .",
+            "auth": {
+              "type": "noauth"
+            },
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"HTTP 200 and FilingWire health fields\", function () {",
+                    "  pm.response.to.have.status(200);",
+                    "  const body = pm.response.json();",
+                    "  pm.expect(body.ok).to.eql(true);",
+                    "  pm.expect(body.service).to.eql(\"FilingWire\");",
+                    "  pm.expect(body.states_configured).to.be.a(\"number\");",
+                    "  pm.expect(body.total_filings).to.be.a(\"number\");",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Free Samples",
+      "item": [
+        {
+          "name": "Download free 25-row CSV sample (GET /api/sample.csv)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/csv"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/sample.csv?state=TX&filing_kind=all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "sample.csv"
+              ],
+              "query": [
+                {
+                  "key": "state",
+                  "value": "TX",
+                  "description": "Two-letter US state code (TX, NY, FL) or ALL for all active states. Default TX. Example: TX.",
+                  "disabled": false
+                },
+                {
+                  "key": "naics",
+                  "value": "722511",
+                  "description": "Six-digit NAICS code prefix filter (722511 matches restaurants). Example: 722511.",
+                  "disabled": true
+                },
+                {
+                  "key": "filing_kind",
+                  "value": "all",
+                  "description": "Filter by filing kind: sales_tax_permit, sos_entity, business_license or all. Example: sales_tax_permit.",
+                  "disabled": false
+                },
+                {
+                  "key": "county",
+                  "value": "Harris",
+                  "description": "County name filter, case-insensitive. Example: Harris.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Returns up to 25 unredacted public-record filing rows as UTF-8 CSV without an API key. The response starts with two comment lines beginning with # before the header row. Filter by state, NAICS prefix, filing kind or county; unknown filters return an empty CSV with the header only.\n\nNo API key needed for this request.\n\nDocs: https://filings.listingrail.com/docs . Free sample: https://filings.listingrail.com/api/sample.csv?state=TX . Source repository: https://github.com/benthepythondev00/schemas-openapi-filings-listingrail-com .",
+            "auth": {
+              "type": "noauth"
+            },
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"HTTP 200 CSV with two comment lines and the 18-column header\", function () {",
+                    "  pm.response.to.have.status(200);",
+                    "  pm.expect(pm.response.headers.get(\"Content-Type\") || \"\").to.include(\"text/csv\");",
+                    "  const text = pm.response.text();",
+                    "  pm.expect(text).to.include(\"# FilingWire Public-Record B2B Business Filings Export\");",
+                    "  pm.expect(text).to.include(\"state,filing_kind,entity_id,entity_name\");",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Filings",
+      "item": [
+        {
+          "name": "List filings via REST API (GET /api/v1/filings)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/filings?state=TX&limit=50",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "filings"
+              ],
+              "query": [
+                {
+                  "key": "state",
+                  "value": "TX",
+                  "description": "Two-letter US state code (TX, NY, FL) or ALL. Example: TX.",
+                  "disabled": false
+                },
+                {
+                  "key": "naics",
+                  "value": "722511",
+                  "description": "Six-digit NAICS code prefix filter. Example: 722511.",
+                  "disabled": true
+                },
+                {
+                  "key": "filing_kind",
+                  "value": "sales_tax_permit",
+                  "description": "Filter by filing kind: sales_tax_permit, sos_entity, business_license or all. Example: sales_tax_permit.",
+                  "disabled": true
+                },
+                {
+                  "key": "since",
+                  "value": "2026-12-01",
+                  "description": "Include filings on or after this ISO date (YYYY-MM-DD). Example: 2026-12-01.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "50",
+                  "description": "Maximum rows to return, 1 to 500. Default 50. Example: 50.",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Returns structured filing rows for Agency plan API-key holders. Authenticate with Authorization: Bearer fw_live_... Filter by state, NAICS prefix, filing kind and filing date; limit is capped at 500 rows per request.\n\nRequires an Agency plan key in the collection variable apiKey (Authorization: Bearer).\n\nDocs: https://filings.listingrail.com/docs . Free sample: https://filings.listingrail.com/api/sample.csv?state=TX . Source repository: https://github.com/benthepythondev00/schemas-openapi-filings-listingrail-com .",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{apiKey}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"HTTP 200 with count and filings, or documented 400/401/403/429\", function () {",
+                    "  pm.expect([200, 400, 401, 403, 429]).to.include(pm.response.code);",
+                    "  if (pm.response.code === 200) {",
+                    "    const body = pm.response.json();",
+                    "    pm.expect(body.count).to.be.a(\"number\");",
+                    "    pm.expect(body.filings).to.be.an(\"array\");",
+                    "  }",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

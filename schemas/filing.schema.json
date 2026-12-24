@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/benthepythondev00/schemas-openapi-filings-listingrail-com/main/schemas/filing.schema.json",
+  "title": "FilingWire normalized US business filing row",
+  "description": "One public-record B2B business filing row in the 18-column CSV and JSON shape used by FilingWire filings, business licenses and NAICS-tagged sales-tax permits. Source rows are normalized from 18 configured official US state and municipal registries. Null means the source did not publish that fact. No consumer PII, SSNs, personal emails or personal phone numbers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "state",
+    "filing_kind",
+    "entity_id",
+    "entity_name",
+    "dba_name",
+    "entity_type",
+    "status",
+    "filing_date",
+    "first_sales_date",
+    "naics_code",
+    "naics_description",
+    "street_address",
+    "city",
+    "postal_code",
+    "county",
+    "registered_agent",
+    "source_agency",
+    "source_dataset"
+  ],
+  "x-csv-header": [
+    "state",
+    "filing_kind",
+    "entity_id",
+    "entity_name",
+    "dba_name",
+    "entity_type",
+    "status",
+    "filing_date",
+    "first_sales_date",
+    "naics_code",
+    "naics_description",
+    "street_address",
+    "city",
+    "postal_code",
+    "county",
+    "registered_agent",
+    "source_agency",
+    "source_dataset"
+  ],
+  "properties": {
+    "source_id": {
+      "type": ["string", "null"],
+      "description": "Registry source key such as TX_SALES_TAX or NY_DOS. Included in REST API and webhook rows; omitted from CSV exports."
+    },
+    "state": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$",
+      "description": "Two-letter US state code of the filing registry."
+    },
+    "filing_kind": {
+      "type": "string",
+      "enum": ["sales_tax_permit", "sos_entity", "business_license"],
+      "description": "Registry record type: state sales-tax permit, Secretary of State entity or state or municipal business license."
+    },
+    "entity_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Official Secretary of State, Comptroller or license identifier from the source registry."
+    },
+    "entity_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Legal business or entity name as published by the registry."
+    },
+    "dba_name": {
+      "type": ["string", "null"],
+      "description": "Trade or doing-business-as name when the registry publishes one; null otherwise."
+    },
+    "entity_type": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Normalized registry entity or permit type such as LLC, Corporation, Nonprofit, LP, Sole Proprietorship or Other."
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Registry status when published, such as Active, Inactive or Unknown."
+    },
+    "filing_date": {
+      "type": ["string", "null"],
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "Filing or registration date in YYYY-MM-DD form; null when the source does not publish one."
+    },
+    "first_sales_date": {
+      "type": ["string", "null"],
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "First sales or license date where the source publishes it, for example Texas sales-tax permit rows; null otherwise."
+    },
+    "naics_code": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9]{2,6}$",
+      "description": "Two-to-six digit NAICS or source commodity code when published; null when absent."
+    },
+    "naics_description": {
+      "type": ["string", "null"],
+      "description": "Industry or commodity description as published by the source; null when absent."
+    },
+    "street_address": {
+      "type": ["string", "null"],
+      "description": "Business street address from the public record; null when absent."
+    },
+    "city": {
+      "type": ["string", "null"],
+      "description": "Business city from the public record; null when absent."
+    },
+    "postal_code": {
+      "type": ["string", "null"],
+      "description": "Business postal code from the public record; null when absent."
+    },
+    "county": {
+      "type": ["string", "null"],
+      "description": "County name or numeric county code when published; null when absent."
+    },
+    "registered_agent": {
+      "type": ["string", "null"],
+      "description": "Registered agent when published; null otherwise."
+    },
+    "source_agency": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Official state or municipal agency that publishes the source dataset."
+    },
+    "source_dataset": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://",
+      "description": "Public URL of the official government source dataset for the row."
+    }
+  }
+}

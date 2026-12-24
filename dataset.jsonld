@@ -1,0 +1,77 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "FilingWire US New-Business Filings and Sales-Tax Permits Sample",
+  "description": "A free 25-row public-record sample of daily US new-business filings, state and municipal business licenses and NAICS-tagged sales-tax permits from official state and municipal registries, normalized into an 18-column schema with a JSON Schema, OpenAPI 3.1 document and Postman collection. The paid live feed adds the Agency REST API and daily delivery.",
+  "url": "https://filings.listingrail.com/",
+  "sameAs": [
+    "https://github.com/benthepythondev00/schemas-openapi-filings-listingrail-com",
+    "https://github.com/benthepythondev00/filingwire-open-schema",
+    "https://github.com/benthepythondev00/filingwire-new-business-filings-sample"
+  ],
+  "license": "https://filings.listingrail.com/terms",
+  "creator": {
+    "@type": "Organization",
+    "name": "FilingWire",
+    "url": "https://filings.listingrail.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "FilingWire",
+    "url": "https://filings.listingrail.com"
+  },
+  "isAccessibleForFree": true,
+  "isFamilyFriendly": true,
+  "keywords": [
+    "new business filings",
+    "new LLC registrations",
+    "sales tax permits",
+    "business licenses",
+    "secretary of state filings",
+    "NAICS",
+    "B2B lead feed"
+  ],
+  "spatialCoverage": {
+    "@type": "Country",
+    "name": "United States"
+  },
+  "variableMeasured": [
+    "state",
+    "filing_kind",
+    "entity_name",
+    "entity_type",
+    "filing_date",
+    "naics_code",
+    "city",
+    "county",
+    "source_agency",
+    "source_dataset"
+  ],
+  "dateModified": "2026-12-24",
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": "Free 25-row Texas CSV sample (no API key)",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://filings.listingrail.com/api/sample.csv?state=TX"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Example normalized filing rows (JSON)",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://raw.githubusercontent.com/benthepythondev00/schemas-openapi-filings-listingrail-com/main/examples/sample-rows.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "JSON Schema for one filing row",
+      "encodingFormat": "application/schema+json",
+      "contentUrl": "https://raw.githubusercontent.com/benthepythondev00/schemas-openapi-filings-listingrail-com/main/schemas/filing.schema.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "OpenAPI 3.1 specification",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://filings.listingrail.com/openapi.json"
+    }
+  ]
+}

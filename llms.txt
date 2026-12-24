@@ -1,0 +1,73 @@
+# FilingWire US New-Business Filings and Sales-Tax Permits API
+
+> OpenAPI 3.1, JSON Schemas, Postman Collection, zero-dependency Python CLI and Agent Skill for FilingWire: daily US new-business registrations, business licenses and NAICS-tagged sales-tax permits from 18 configured official state and municipal registries (17 active with synced rows on 2026-12-24). A free 25-row CSV sample needs no API key; the Agency REST API is included at $249/mo.
+
+Live product: https://filings.listingrail.com
+Plans and checkout: https://filings.listingrail.com/pricing#checkout
+Free sample CSV: https://filings.listingrail.com/api/sample.csv?state=TX
+Live health: https://filings.listingrail.com/health
+Docs: https://filings.listingrail.com/docs
+OpenAPI 3.1: https://filings.listingrail.com/openapi.json
+Repository: https://github.com/benthepythondev00/schemas-openapi-filings-listingrail-com
+Postman workspace: https://www.postman.com/benthepythondev0-49426/workspace/filingwire-us-new-business-filings-api/overview
+Skills.sh listing: https://www.skills.sh/benthepythondev00/schemas-openapi-filings-listingrail-com/filingwire-us-new-business-filings
+Related open schema and n8n starter: https://github.com/benthepythondev00/filingwire-open-schema
+Created and checked: 2026-12-24
+
+## Key facts
+
+- Base URL: https://filings.listingrail.com. GET /health and GET /api/sample.csv need no API key. GET /api/v1/filings needs an Agency plan Bearer key.
+- Coverage snapshot from GET /health on 2026-12-24: 18 configured state registries, 17 with synced rows (Iowa configured without synced rows), 19,127 total filings, 4,480 filings in the last 7 days, latest sync 2026-12-24T11:01:13Z.
+- Normalized row: 18 CSV columns (state, filing_kind, entity_id, entity_name, dba_name, entity_type, status, filing_date, first_sales_date, naics_code, naics_description, street_address, city, postal_code, county, registered_agent, source_agency, source_dataset). REST API and webhook rows add source_id.
+- Free sample: GET /api/sample.csv returns up to 25 rows with two leading # comment lines. Filters: state, naics, filing_kind, county. Blank cells are null in JSON.
+- REST API: GET /api/v1/filings with Authorization: Bearer fw_live_...; filters state, naics, filing_kind, since and limit (1 to 500, default 50); 120 requests per minute on Agency.
+- Plans checked 2026-12-24: Starter $99/mo or $990/yr, Pro $149/mo or $1,490/yr, Agency $249/mo or $2,490/yr. Month-to-month with 1-click Stripe Portal cancel, zero export credits, annual prepay equals 10 monthly payments.
+- Webhooks on Pro (up to 5) and Agency (up to 25): event filings.daily_batch, headers X-FilingWire-Timestamp, X-FilingWire-Signature (HMAC-SHA256 over timestamp + "." + raw body) and X-FilingWire-Idempotency-Key.
+- Public-record B2B business filings only. No consumer PII, SSNs, personal emails or personal phone numbers. Buyers are responsible for TCPA, Do-Not-Call, CAN-SPAM and state marketing compliance.
+- A registration, license or permit does not establish an opening date, revenue or active operation. Coverage and fields vary by source.
+
+## Docs
+
+- [README](README.md): repository overview, quick start, plans, FAQ and attribution.
+- [Field reference](docs/field-reference.md): all 19 fields, types, null rules and JSON shapes.
+- [Coverage and sources](docs/coverage-and-sources.md): 18 configured state registries, 21 official source datasets, agencies and dataset URLs.
+- [Webhooks](docs/webhooks.md): envelope, headers, HMAC-SHA256 verification in Python and Node.js, replay and dedupe rules.
+- [Pricing and terms](docs/pricing-and-terms.md): plans, limits, delivery and compliance terms.
+- [Recipes](docs/recipes.md): curl, Python, SQLite, Postman, validation and webhook examples.
+- [Agent Skill](skills/filingwire-us-new-business-filings/SKILL.md): installable SKILL.md for coding assistants.
+- [Context7 configuration](context7.json): parsing folders, exclusions and rules.
+- [APIs.io manifest](apis.json): machine-readable API listing manifest.
+- [Dataset JSON-LD](dataset.jsonld): Schema.org Dataset description of the public sample.
+
+## Schemas and clients
+
+- [filing.schema.json](schemas/filing.schema.json): one normalized filing row (18 CSV columns plus optional source_id).
+- [filings-response.schema.json](schemas/filings-response.schema.json): REST API {count, filings} response.
+- [health-response.schema.json](schemas/health-response.schema.json): GET /health response.
+- [error-response.schema.json](schemas/error-response.schema.json): error envelope.
+- [webhook-envelope.schema.json](schemas/webhook-envelope.schema.json): daily batch webhook envelope.
+- [filingwire.openapi.json](openapi/filingwire.openapi.json): OpenAPI 3.1.0 document for 3 public operations.
+- [FilingWire.postman_collection.json](postman/FilingWire.postman_collection.json): Postman Collection v2.1 with folders and tests.
+- [filingwire_client.py](filingwire_client.py): Python 3.9+ standard-library client and CLI (health, sample, filings).
+
+## Examples
+
+- [sample-filings.csv](examples/sample-filings.csv): 25 real rows covering all 3 filing kinds, filtered to registered business entities.
+- [sample-rows.json](examples/sample-rows.json): 12 real JSON rows with source_id covering sales_tax_permit, sos_entity and business_license.
+- [health.json](examples/health.json): live health snapshot from 2026-12-24.
+- [filings-response.json](examples/filings-response.json): example REST API response built from real sample rows.
+- [webhook-envelope.json](examples/webhook-envelope.json): example daily batch webhook envelope with one real row.
+
+## Endpoints
+
+- GET /health
+- GET /api/sample.csv
+- GET /api/v1/filings
+- Webhook POST to a subscriber URL (Pro and Agency plans)
+
+## Optional
+
+- Related open schema and n8n workflow: https://github.com/benthepythondev00/filingwire-open-schema
+- Public 323-row sample repository: https://github.com/benthepythondev00/filingwire-new-business-filings-sample
+- APIs.io listing: https://apis.io/apis/filingwire-business-filings-api
+- APIs.guru directory submission: pending issue #5540 and fork PR #5541 (no live listing claimed)

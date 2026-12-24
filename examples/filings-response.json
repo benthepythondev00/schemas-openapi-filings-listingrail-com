@@ -1,0 +1,47 @@
+{
+  "count": 2,
+  "filings": [
+    {
+      "source_id": "TX_SALES_TAX",
+      "state": "TX",
+      "filing_kind": "sales_tax_permit",
+      "entity_id": "17510951118-1",
+      "entity_name": "EGYPTIAN RESTAURANT, INC.",
+      "dba_name": "EGYPTIAN RESTAURANT",
+      "entity_type": "Corporation",
+      "status": "Active",
+      "filing_date": null,
+      "first_sales_date": "1961-09-01",
+      "naics_code": "722511",
+      "naics_description": "Full-Service Restaurants",
+      "street_address": "5610 E MOCKINGBIRD LN",
+      "city": "DALLAS",
+      "postal_code": "75206",
+      "county": "057",
+      "registered_agent": null,
+      "source_agency": "Texas Comptroller of Public Accounts",
+      "source_dataset": "https://data.texas.gov/dataset/Active-Sales-Tax-Permit-Holders/jrea-zgmq"
+    },
+    {
+      "source_id": "CA_LA",
+      "state": "CA",
+      "filing_kind": "business_license",
+      "entity_id": "0003609709-0001-9",
+      "entity_name": "EZPZ OPCO LLC",
+      "dba_name": null,
+      "entity_type": "LLC",
+      "status": "Active",
+      "filing_date": "2026-12-23",
+      "first_sales_date": null,
+      "naics_code": "722513",
+      "naics_description": "Limited-Service Restaurants",
+      "street_address": "321 MAIN STREET BUILDING",
+      "city": "EL SEGUNDO",
+      "postal_code": "90245-3814",
+      "county": "Los Angeles",
+      "registered_agent": null,
+      "source_agency": "City of Los Angeles Office of Finance",
+      "source_dataset": "https://data.lacity.org/Administration-Finance/Listing-of-Active-Businesses/6rrh-rzua"
+    }
+  ]
+}

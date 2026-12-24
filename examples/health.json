@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "service": "FilingWire",
+  "version": "1.0.0",
+  "states_configured": 18,
+  "states_with_data": 17,
+  "total_filings": 19127,
+  "last_7d": 4480,
+  "latest_sync_at": "2026-12-24T11:01:13Z"
+}

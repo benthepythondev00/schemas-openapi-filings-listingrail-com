@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/benthepythondev00/schemas-openapi-filings-listingrail-com/main/schemas/webhook-envelope.schema.json",
+  "title": "FilingWire daily batch webhook envelope",
+  "description": "JSON body POSTed to a Pro or Agency subscriber webhook URL for one daily FilingWire batch. The request carries X-FilingWire-Timestamp, X-FilingWire-Signature and X-FilingWire-Idempotency-Key headers. Verify HMAC-SHA256 over the raw body before parsing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event", "batch_date", "count", "disclaimer", "filings"],
+  "properties": {
+    "event": {
+      "type": "string",
+      "enum": ["filings.daily_batch"],
+      "description": "Webhook event name."
+    },
+    "batch_date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "UTC batch date in YYYY-MM-DD form."
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of rows in filings. Must equal len(filings)."
+    },
+    "disclaimer": {
+      "type": "string",
+      "minLength": 1,
+      "description": "TCPA, Do-Not-Call, CAN-SPAM and public-record compliance notice for the batch."
+    },
+    "filings": {
+      "type": "array",
+      "description": "Filing rows in schemas/filing.schema.json shape, including source_id.",
+      "items": {
+        "$ref": "filing.schema.json"
+      }
+    }
+  }
+}

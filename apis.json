@@ -1,0 +1,104 @@
+{
+  "aid": "filingwire",
+  "name": "FilingWire US New-Business Filings and Sales-Tax Permits API",
+  "description": "Daily US new-business filings, state and municipal business licenses and NAICS-tagged sales-tax permits from 18 configured official state and municipal registries, with OpenAPI 3.1, JSON Schemas, Postman Collection, Python CLI and Agent Skill. A free 25-row CSV sample needs no API key; the Agency REST API is included at $249/mo.",
+  "url": "https://raw.githubusercontent.com/benthepythondev00/schemas-openapi-filings-listingrail-com/main/apis.json",
+  "created": "2026-12-24",
+  "modified": "2026-12-24",
+  "specificationVersion": "0.19",
+  "tags": [
+    "B2B Data",
+    "Data Feeds",
+    "Business Filings",
+    "Sales Tax Permits",
+    "Public Records",
+    "OpenAPI",
+    "Lead Generation"
+  ],
+  "apis": [
+    {
+      "aid": "filingwire:business-filings-api",
+      "name": "FilingWire Business Filings API",
+      "description": "Fetch live feed counts, download a free 25-row CSV sample of daily US new-business filings and sales-tax permits, and query normalized 19-field filing rows with an Agency plan Bearer key.",
+      "humanURL": "https://filings.listingrail.com",
+      "baseURL": "https://filings.listingrail.com",
+      "tags": [
+        "Business Filings",
+        "Sales Tax Permits",
+        "Business Licenses",
+        "New Business Leads",
+        "NAICS",
+        "Public Records"
+      ],
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://filings.listingrail.com/openapi.json"
+        },
+        {
+          "type": "OpenAPIRepository",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/schemas-openapi-filings-listingrail-com/main/openapi/filingwire.openapi.json"
+        },
+        {
+          "type": "PostmanCollection",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/schemas-openapi-filings-listingrail-com/main/postman/FilingWire.postman_collection.json"
+        },
+        {
+          "type": "PostmanWorkspace",
+          "url": "https://www.postman.com/benthepythondev0-49426/workspace/filingwire-us-new-business-filings-api/overview"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://filings.listingrail.com/docs"
+        },
+        {
+          "type": "Repository",
+          "url": "https://github.com/benthepythondev00/schemas-openapi-filings-listingrail-com"
+        },
+        {
+          "type": "Schemas",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/schemas-openapi-filings-listingrail-com/main/schemas/filing.schema.json"
+        },
+        {
+          "type": "Samples",
+          "url": "https://filings.listingrail.com/api/sample.csv?state=TX"
+        },
+        {
+          "type": "Pricing",
+          "url": "https://filings.listingrail.com/pricing"
+        },
+        {
+          "type": "Checkout",
+          "url": "https://filings.listingrail.com/pricing#checkout"
+        },
+        {
+          "type": "AgentSkill",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/schemas-openapi-filings-listingrail-com/main/skills/filingwire-us-new-business-filings/SKILL.md"
+        },
+        {
+          "type": "SkillsSh",
+          "url": "https://www.skills.sh/benthepythondev00/schemas-openapi-filings-listingrail-com/filingwire-us-new-business-filings"
+        },
+        {
+          "type": "Webhooks",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/schemas-openapi-filings-listingrail-com/main/docs/webhooks.md"
+        },
+        {
+          "type": "Terms",
+          "url": "https://filings.listingrail.com/terms"
+        },
+        {
+          "type": "Privacy",
+          "url": "https://filings.listingrail.com/privacy"
+        }
+      ]
+    }
+  ],
+  "maintainers": [
+    {
+      "FN": "FilingWire",
+      "email": "support@listingrail.com",
+      "url": "https://github.com/benthepythondev00"
+    }
+  ]
+}

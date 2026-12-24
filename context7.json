@@ -1,0 +1,20 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "FilingWire US New-Business Filings API",
+  "description": "OpenAPI 3.1, JSON Schemas, Postman Collection, Python CLI and Agent Skill for FilingWire, a daily feed of US new-business filings, business licenses and NAICS-tagged sales-tax permits from 18 configured official state and municipal registries. Covers the keyless health and 25-row CSV sample endpoints, the Agency Bearer REST API, HMAC-SHA256 webhook verification, row fields and current plans.",
+  "folders": ["docs", "examples", "openapi", "postman", "schemas", "skills"],
+  "excludeFolders": ["tests", "scripts", ".github"],
+  "excludeFiles": ["LICENSE", "apis.json", "dataset.jsonld", "CHANGELOG.md"],
+  "rules": [
+    "Base URL is https://filings.listingrail.com. GET /health and GET /api/sample.csv need no API key; GET /api/v1/filings needs an Agency plan Bearer key.",
+    "The free CSV sample returns up to 25 rows and starts with two # comment lines. Skip those lines before CSV parsing. Empty cells are null in JSON.",
+    "Validate rows with schemas/filing.schema.json. The 18 CSV columns plus source_id (in API and webhook rows) are the complete schema; additional properties are rejected.",
+    "filing_kind is sales_tax_permit, sos_entity or business_license. Nullable fields such as naics_code, naics_description, filing_date and registered_agent are null when the source does not publish them.",
+    "API and webhook rows include source_id such as TX_SALES_TAX or NY_DOS. Every row also carries source_agency and the official source_dataset URL.",
+    "GET /api/v1/filings filters by state, naics prefix, filing_kind, since (YYYY-MM-DD) and limit (1 to 500, default 50). HTTP 401 means missing or invalid key; HTTP 403 means the key is Starter or Pro, not Agency.",
+    "Webhook envelopes use event filings.daily_batch. Verify HMAC-SHA256 over timestamp + '.' + raw request body bytes as sha256=<hex> before parsing JSON, reject stale timestamps and deduplicate on X-FilingWire-Idempotency-Key.",
+    "Plans checked 2026-12-24: Starter $99/mo or $990/yr, Pro $149/mo or $1,490/yr, Agency $249/mo or $2,490/yr. Every plan is month-to-month with 1-click cancel and zero export credits. Read https://filings.listingrail.com/pricing before quoting.",
+    "Coverage varies by source. Read GET /health for live states_configured, states_with_data, total_filings and last_7d values. A registration does not establish an opening date.",
+    "Public-record B2B business filings only. Never invent rows, fields, coverage or prices, and never write API keys or webhook secrets into files, prompts or logs."
+  ]
+}
